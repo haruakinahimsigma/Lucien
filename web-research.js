@@ -49,11 +49,22 @@ async function robotsAllowed(url){
  try{
   const ru=await validatePublicUrl(origin+"/robots.txt");
   const rr=await fetch(ru,{redirect:"error",headers:{"User-Agent":"LucienResearch/3.0","Accept":"text/plain"},signal:AbortSignal.timeout(4000)});
-  if(rr.ok){const robotsText=await rr.text();if(robotsText.length<200000){const lines=robotsText.split(/\r?\n/);let applies=false;
-  for(const raw of lines){const line=raw.split("#")[0].trim();if(!line)continue;const m=line.match(/^([^:]+):\s*(.*)$/);if(!m)continue;const key=m[1].toLowerCase(),value=m[2].trim();if(key==="user-agent"){applies=value==="*"||/lucienresearch/i.test(value)}else if(applies&&(key==="disallow"||key==="allow")&&value)rules.push({key,path:value})}}
-  }}
+  if(rr.ok){
+   const robotsText=await rr.text();
+   if(robotsText.length<200000){
+    const lines=robotsText.split(/\r?\n/);let applies=false;
+    for(const raw of lines){
+     const line=raw.split("#")[0].trim();if(!line)continue;
+     const m=line.match(/^([^:]+):\s*(.*)$/);if(!m)continue;
+     const key=m[1].toLowerCase(),value=m[2].trim();
+     if(key==="user-agent")applies=value==="*"||/lucienresearch/i.test(value);
+     else if(applies&&(key==="disallow"||key==="allow")&&value)rules.push({key,path:value});
+    }
+   }
+  }
  }catch(e){if(!/HTTP 404|HTTP 410/.test(e.message))console.warn("Robots policy unavailable for",origin,e.message)}
- const path=u.pathname+u.search;let matched=null;for(const r of rules)if(path.startsWith(r.path)&&(!matched||r.path.length>matched.path.length||r.path.length===matched.path.length&&r.key==="allow"))matched=r;
+ const path=u.pathname+u.search;let matched=null;
+ for(const r of rules)if(path.startsWith(r.path)&&(!matched||r.path.length>matched.path.length||r.path.length===matched.path.length&&r.key==="allow"))matched=r;
  const allowed=!matched||matched.key==="allow";cacheSet(robotsCache,origin,allowed,ROBOTS_TTL,500);return allowed;
 }
 async function searchDuckDuckGo(query){
