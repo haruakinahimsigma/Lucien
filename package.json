@@ -8,7 +8,9 @@
   },
   "dependencies": {
     "@google/genai": "^2.31.0",
-    "pg": "^8.16.3"
+    "pg": "^8.16.3",
+    "jsdom": "^26.1.0",
+    "@mozilla/readability": "^0.6.0"
   },
   "engines": {
     "node": ">=20"
