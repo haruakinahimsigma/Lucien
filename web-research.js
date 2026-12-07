@@ -45,9 +45,9 @@ async function fetchLimited(url,limit=1500000){
  throw Error("Too many redirects.");
 }
 async function robotsAllowed(url){
- const u=new URL(url),origin=u.origin,hit=cacheGet(robotsCache,origin);if(hit!==null)return hit;
- let rules=[];
- try{
+ const u=new URL(url),origin=u.origin,hit=cacheGet(robotsCache,origin);
+ let rules=hit===null?[]:hit;
+ if(hit===null)try{
   const ru=await validatePublicUrl(origin+"/robots.txt");
   const rr=await fetch(ru,{redirect:"error",headers:{"User-Agent":"LucienResearch/3.0","Accept":"text/plain"},signal:AbortSignal.timeout(4000)});
   if(rr.ok){
@@ -66,7 +66,7 @@ async function robotsAllowed(url){
  }catch(e){if(!/HTTP 404|HTTP 410/.test(e.message))console.warn("Robots policy unavailable for",origin,e.message)}
  const path=u.pathname+u.search;let matched=null;
  for(const r of rules)if(path.startsWith(r.path)&&(!matched||r.path.length>matched.path.length||r.path.length===matched.path.length&&r.key==="allow"))matched=r;
- const allowed=!matched||matched.key==="allow";cacheSet(robotsCache,origin,allowed,ROBOTS_TTL,500);return allowed;
+ const allowed=!matched||matched.key==="allow";if(hit===null)cacheSet(robotsCache,origin,rules,ROBOTS_TTL,500);return allowed;
 }
 async function searchDuckDuckGo(query){
  const cached=cacheGet(searchCache,query.toLowerCase());if(cached)return cached;
