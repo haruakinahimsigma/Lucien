@@ -38,3 +38,15 @@ Render's free web services may sleep after inactivity, and the first request aft
 
 ## Other hosting
 Connect this repository to a Node.js hosting service and use `npm start` as the start command. Set the environment variables above in the hosting dashboard.
+
+
+## Nocturne 3.0
+
+- **Mai personality mode:** an optional, restrained Mai-inspired personality, selectable independently from response style.
+- **Web research:** automatically searches informational questions and can retrieve a directly supplied public URL.
+- **Readable extraction:** extracts main article text from HTML pages and supports JSON, plain text, XML, and CSV responses.
+- **Research synthesis:** sends retrieved evidence to the configured model so it can organize findings, explain terminology, compare sources, and cite the exact URLs.
+- **Performance:** bounded parallel retrieval, short-lived search caching, longer page caching, response-size limits, and request timeouts.
+- **Responsible access:** only public HTTP(S) pages are eligible; private network addresses are blocked, redirects are revalidated, and the crawler checks robots.txt. Login-only, paywalled, blocked, PDF, and JavaScript-only content may not be available. It does not bypass site restrictions.
+
+Web research uses the existing Node.js backend and does not require another API key. The current implementation uses DuckDuckGo HTML search results and retrieves up to four distinct public source pages per query.
