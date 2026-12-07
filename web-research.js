@@ -110,12 +110,12 @@ async function retrievePage(result){
 function shouldSearchWeb(q){
  const s=String(q||"").trim();if(s.length<5)return false;
  if(/^(hi|hey|hello|yo|sup|thanks|thank you|lol|lmao|bruh|bro|ok|okay|yes|no|good night|gn|good morning|good afternoon|good evening|what'?s up|how are you|wyd)[!.? ]*$/i.test(s))return false;
- if(/^(write me|make me|create|generate|compose|roleplay|pretend|tell me a story|write a story|make an image|draw)\\b/i.test(s))return false;
- if(/https?:\\/\\//i.test(s))return true;
- const explicit=/\\b(search|look up|find online|on the web|web search|sources|citations|fact.?check|verify online)\\b/i.test(s);
- const current=/\\b(latest|current|currently|today|tonight|yesterday|this week|this month|recent|breaking|news|weather|price|prices|release date|version|update|202[5-9]|202[0-9]|newly announced)\\b/i.test(s);
- const questionStart=/^(what|why|how|when|where|who|which|whose|is|are|was|were|does|do|did|can|could|would|should|will|has|have)\\b/i.test(s);
- const researchIntent=/\\b(explain|compare|versus|vs\\.?|difference|guide|tutorial|steps|meaning|definition|recommend|best|review|troubleshoot|fix|solve|help me|teach me)\\b/i.test(s);
+ if(/^(write me|make me|create|generate|compose|roleplay|pretend|tell me a story|write a story|make an image|draw)\b/i.test(s))return false;
+ if(/https?:\/\//i.test(s))return true;
+ const explicit=/\b(search|look up|find online|on the web|web search|sources|citations|fact.?check|verify online)\b/i.test(s);
+ const current=/\b(latest|current|currently|today|tonight|yesterday|this week|this month|recent|breaking|news|weather|price|prices|release date|version|update|202[5-9]|202[0-9]|newly announced)\b/i.test(s);
+ const questionStart=/^(what|why|how|when|where|who|which|whose|is|are|was|were|does|do|did|can|could|would|should|will|has|have)\b/i.test(s);
+ const researchIntent=/\b(explain|compare|versus|vs\.?|difference|guide|tutorial|steps|meaning|definition|recommend|best|review|troubleshoot|fix|solve|help me|teach me)\b/i.test(s);
  return explicit||current||questionStart||researchIntent;
 }
 async function researchWeb(query){
