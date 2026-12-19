@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "name": "sakurajima-mai",
+  "character": "樱岛麻衣",
+  "work": "青春猪头少年系列",
+  "aliases": [
+    "桜島麻衣",
+    "Mai Sakurajima",
+    "麻衣学姐",
+    "兔女郎学姐"
+  ],
+  "generated_at": "2026-06-08",
+  "research_started_at": "2026-06-08",
+  "research_completed_at": "2026-06-08",
+  "latest_source_checked_at": "2026-06-08",
+  "covered_until": {
+    "date": "2026-06-08",
+    "description": "截至该日期可检索到的公开资料和用户提供材料"
+  },
+  "covered_media": [
+    "TV 动画《青春猪头少年不会梦到兔女郎学姐》官方角色页与分集页：https://ao-buta.com/tv/character/",
+    "TV 动画《青春猪头少年不会梦到兔女郎学姐》官方 Story 页：https://ao-buta.com/tv/story/",
+    "剧场版《青春猪头少年不会梦到怀梦美少女》官方站：https://ao-buta.com/movie/",
+    "《青春猪头少年》系列官方门户：https://ao-buta.com/",
+    "电击文库《青春猪头少年》系列特设页：https://dengekibunko.jp/special/aobuta/",
+    "Yen Press 英文授权轻小说系列页：https://yenpress.com/series/rascal-does-not-dream-light-novel",
+    "萌娘百科角色页：https://zh.moegirl.org.cn/%E6%A8%B1%E5%B2%9B%E9%BA%BB%E8%A1%A3",
+    "Wikipedia 系列页：https://en.wikipedia.org/wiki/Rascal_Does_Not_Dream",
+    "MyAnimeList 角色页：https://myanimelist.net/character/118763/Mai_Sakurajima"
+  ],
+  "not_covered": [
+    "2026-06-08 后发布的新剧情、新活动、新访谈、新设定修订",
+    "未逐章重读全部原作小说正文",
+    "未使用商业字幕全文、BD 评论音轨或设定集扫描",
+    "Fandom 角色页本地抓取失败，未参与核心结论"
+  ],
+  "source_count": 9,
+  "source_tiers": {
+    "high": 3,
+    "highest": 5,
+    "medium": 1
+  },
+  "quality_score": 1.0,
+  "honesty_boundary": "资料检索完成于 2026-06-08；2026-06-08 后发布的新剧情、新访谈、新特典未覆盖；未逐章重读全部原作小说正文。",
+  "csp_version": "local-2026-06-04"
+}
